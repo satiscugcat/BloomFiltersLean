@@ -1,0 +1,6 @@
+name = "BloomFiltersLean"
+version = "0.1.0"
+defaultTargets = ["BloomFiltersLean"]
+
+[[lean_lib]]
+name = "BloomFiltersLean"
