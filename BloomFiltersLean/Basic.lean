@@ -1,11 +1,7 @@
--- Imports related to probability needed to be moved to different file
--- because of conflicts between  Loom and the Probability library involving monads.
+-- Cannot import Velvet.Std directly. How does one get around 
 import BloomFiltersLean.Probability
-import Velvet.Std
-
-
-set_option loom.semantics.termination "partial"
-set_option loom.semantics.choice "demonic"
+-- import Loom.MonadUtil failed, environment already contains 'Cont' from Mathlib.Control.Monad.Cont
+-- import Velvet.Std
 
 structure FixedArray α n where
   array: Array α
@@ -46,6 +42,7 @@ structure BloomFilter m n k where
 --   require (n > 0)
 --   require (Inhabited (Fin m → Fin n))
 -- -- Cannot use instance in requires to solve weird cases like this.
+-- -- Perhaps it is worhtwhile adding support for this.
 --   do
 --     let mut i := 0
 --     while i < k do
